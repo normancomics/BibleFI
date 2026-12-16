@@ -9,6 +9,7 @@ import BiblicalFarmingStrategy from "@/components/defi/BiblicalFarmingStrategy";
 import WisdomScore from "@/components/wisdom/WisdomScore";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getRandomVerse } from "@/data/bibleVerses";
+import { BASE_ECOSYSTEM_OPPORTUNITIES } from "@/data/baseEcosystemOpportunities";
 import { useSound } from "@/contexts/SoundContext";
 import { Wallet, Filter, AlertTriangle, BookOpen, Shield, GanttChartSquare } from "lucide-react";
 
@@ -272,6 +273,26 @@ const FarmingPage: React.FC = () => {
                   </div>
                 )}
                 
+                <div className="space-y-3">
+                  <h3 className="text-lg font-medium text-ancient-gold">More Base Opportunities</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {BASE_ECOSYSTEM_OPPORTUNITIES.map(opp => (
+                      <Card key={opp.id} className="border-ancient-gold/20 bg-black/40">
+                        <CardHeader>
+                          <CardTitle className="text-ancient-gold">{opp.name}</CardTitle>
+                          <CardDescription>{opp.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          {opp.caution && <p className="text-xs text-amber-300/80">{opp.caution}</p>}
+                          <Button asChild variant="outline">
+                            <a href={opp.url} target="_blank" rel="noopener noreferrer">Visit {opp.name}</a>
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+
                 <Alert className="bg-amber-500/10 border-amber-500/30">
                   <AlertTriangle className="h-4 w-4 text-amber-500" />
                   <AlertTitle className="text-amber-400">Risk Warning</AlertTitle>
